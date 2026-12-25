@@ -40,7 +40,7 @@ b.addEventListener("click",()=>{
 const bt=document.getElementById("btnPng");
 bt.addEventListener("click",()=>{
     const link = document.createElement("a");
-    link.download = "my-art.jpeg";
+    link.download = "my-art.png";
     link.href = canvas.toDataURL();
     link.click();
 });
