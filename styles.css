@@ -17,7 +17,7 @@ body{
     font-family: Arial, Helvetica, sans-serif;
     background-color: rgba(105, 233, 250, 0.623);
 }
-#colorPicker{
+.colorPicker{
     margin-bottom: 10px;
 }
 #canv{
