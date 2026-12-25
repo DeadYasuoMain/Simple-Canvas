@@ -1,0 +1,28 @@
+#btnPng,#btnJpeg{
+    height: 30px;
+    width: 100px;
+    color: blueviolet;
+    background-color: wheat;
+    border: 1px solid rosybrown;
+    margin-left:60px ;
+    margin-top: 20px;
+    transition: 250ms;
+}
+#btnPng:hover,#btnJpeg:hover{
+    color: rgb(226, 131, 43);
+    background-color: rgb(41, 39, 36);
+    border: 1px solid rgb(187, 8, 8);
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgba(105, 233, 250, 0.623);
+}
+#colorPicker{
+    margin-bottom: 10px;
+}
+#canv{
+    border: 2px dashed rosybrown; 
+    display: block; 
+    touch-action: none;
+    background-color: rgb(255, 255, 255);
+}

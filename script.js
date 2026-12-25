@@ -20,7 +20,7 @@ canvas.addEventListener("pointerup",() => {
 });
 
 canvas.addEventListener("pointerleave", () => {
-  isPainting = false;
+    isPrinting = false;
 });
 
 canvas.addEventListener("pointermove",(e)=>{
