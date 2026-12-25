@@ -11,14 +11,19 @@ colorPicker.addEventListener("input",() => {
     ctx.fillStyle = colorPicker.value;
 });
 
-canvas.addEventListener("mousedown",() => {
+canvas.addEventListener("pointerdown",() => {
     isPrinting = true;
 });
-canvas.addEventListener("mouseup",() => {
+
+canvas.addEventListener("pointerup",() => {
     isPrinting = false;
 });
 
-canvas.addEventListener("mousemove",(e)=>{
+canvas.addEventListener("pointerleave", () => {
+  isPainting = false;
+});
+
+canvas.addEventListener("pointermove",(e)=>{
     if(isPrinting==false) {return}
     else{
     ctx.fillRect(e.offsetX,e.offsetY,6,6);
