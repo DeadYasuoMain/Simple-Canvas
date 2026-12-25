@@ -33,8 +33,8 @@ canvas.addEventListener("pointermove",(e)=>{
 const b=document.getElementById("btnJpeg");
 b.addEventListener("click",()=>{
     const link = document.createElement("a");
-    link.download = "my-art.jpeg";
-    link.href = canvas.toDataURL();
+    link.download = "my-art.jpg";
+    link.href = canvas.toDataURL('image/jpeg', 0.9);
     link.click();
 });
 const bt=document.getElementById("btnPng");
