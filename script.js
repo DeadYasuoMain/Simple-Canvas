@@ -1,4 +1,5 @@
 
+
 const canvas = document.getElementById("canv");
 const ctx = canvas.getContext("2d");
 
@@ -51,10 +52,21 @@ bt.addEventListener("click",()=>{
 });
 
 //AI
+// --- Firebase Setup ---
+const firebaseConfig = {
+  apiKey: "AIzaSyCO4uZ1o-18xljZGv7RTp14kFcKS6yYNdM",
+  authDomain: "simple-canvas-nu.firebaseapp.com",
+  projectId: "simple-canvas-nu",
+  storageBucket: "simple-canvas-nu.firebasestorage.app",
+  messagingSenderId: "277317337877",
+  appId: "1:277317337877:web:5371fd69a56cd815489f1c",
+  measurementId: "G-ZPXD8KQ2NM"
+};
 
-// In script.js
-document.getElementById('saveGalleryBtn').addEventListener('click', () => {
-  // Use a temp canvas so transparent areas turn white instead of black
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+document.getElementById('saveGalleryBtn').addEventListener('click', async () => {
   const tempCanvas = document.createElement('canvas');
   tempCanvas.width = canvas.width;
   tempCanvas.height = canvas.height;
@@ -63,17 +75,16 @@ document.getElementById('saveGalleryBtn').addEventListener('click', () => {
   tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
   tempCtx.drawImage(canvas, 0, 0);
 
-  // Compress slightly (0.8 quality) to stay well within localStorage's ~5MB limit
   const imageData = tempCanvas.toDataURL('image/jpeg', 0.8);
 
-  // Get existing drawings array or start a new one
-  const gallery = JSON.parse(localStorage.getItem('myDrawings')) || [];
-  gallery.push({
-    id: Date.now(),
-    image: imageData,
-    date: new Date().toLocaleDateString()
-  });
-
-  localStorage.setItem('myDrawings', JSON.stringify(gallery));
-  alert('Saved to gallery!');
+  try {
+    await db.collection("drawings").add({
+      image: imageData,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    alert('Saved to online gallery!');
+  } catch (error) {
+    console.error(error);
+    alert('Error saving: ' + error.message);
+  }
 });

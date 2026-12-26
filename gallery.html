@@ -2,53 +2,160 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My Drawing Gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Canvas - Online Gallery</title>
   <style>
-    body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background-color: #00e5ff;
+      margin: 0;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1000px;
+      margin: 0 auto 20px auto;
+    }
+    .back-btn {
+      text-decoration: none;
+      background: white;
+      color: black;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
     }
     .card {
       background: white;
-      padding: 10px;
+      padding: 12px;
       border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
       text-align: center;
     }
-    .card img { width: 100%; border-radius: 4px; border: 1px solid #ddd; }
+    .card img {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .card button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .dl-btn {
+      background: #00c853;
+      color: white;
+    }
+    .del-btn {
+      background: #ff1744;
+      color: white;
+    }
   </style>
 </head>
 <body>
-  <a href="index.html">← Back to Drawing</a>
-  <h1>Saved Drawings</h1>
-  <div id="gallery" class="gallery-grid"></div>
+
+  <div class="header">
+    <h1>Online Gallery</h1>
+    <a href="index.html" class="back-btn">← Back to Canvas</a>
+  </div>
+
+  <div id="gallery" class="gallery-grid">Loading drawings...</div>
+
+  <!-- Firebase Compat SDKs (Replace with your full gstatic links if copied from index.html) -->
+        <script src="https://gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" ></script>
+        <script src="https://gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" ></script>
 
   <script>
-    const galleryContainer = document.getElementById('gallery');
-    const drawings = JSON.parse(localStorage.getItem('myDrawings')) || [];
+    const firebaseConfig = {
+      apiKey: "AIzaSyCO4uZ1o-18xljZGv7RTp14kFcKS6yYNdM",
+      authDomain: "simple-canvas-nu.firebaseapp.com",
+      projectId: "simple-canvas-nu",
+      storageBucket: "simple-canvas-nu.firebasestorage.app",
+      messagingSenderId: "277317337877",
+      appId: "1:277317337877:web:5371fd69a56cd815489f1c",
+      measurementId: "G-ZPXD8KQ2NM",
+      
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const galleryContainer = document.getElementById("gallery");
 
-    if (drawings.length === 0) {
-      galleryContainer.innerHTML = '<p>No drawings saved yet.</p>';
-    } else {
-      drawings.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `
-          <img src="${item.image}" alt="Saved drawing">
-          <p>${item.date}</p>
-          <button onclick="deleteDrawing(${item.id})">Delete</button>
-        `;
-        galleryContainer.appendChild(card);
-      });
+    async function loadGallery() {
+      try {
+        const snapshot = await db.collection("drawings")
+          .orderBy("createdAt", "desc")
+          .get();
+
+        galleryContainer.innerHTML = "";
+
+        if (snapshot.empty) {
+          galleryContainer.innerHTML = "<p>No drawings saved yet. Go draw something!</p>";
+          return;
+        }
+
+        snapshot.forEach((doc) => {
+          const data = doc.data();
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const img = document.createElement("img");
+          img.src = data.image;
+          img.alt = "Saved drawing";
+
+          const actions = document.createElement("div");
+          actions.className = "card-actions";
+
+          const dlBtn = document.createElement("button");
+          dlBtn.className = "dl-btn";
+          dlBtn.textContent = "Download";
+          dlBtn.onclick = () => {
+            const link = document.createElement("a");
+            link.download = `drawing-${doc.id}.jpg`;
+            link.href = data.image;
+            link.click();
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "del-btn";
+          delBtn.textContent = "Delete";
+          delBtn.onclick = async () => {
+            if (confirm("Delete this drawing from the online gallery?")) {
+              await db.collection("drawings").doc(doc.id).delete();
+              card.remove();
+            }
+          };
+
+          actions.appendChild(dlBtn);
+          actions.appendChild(delBtn);
+          card.appendChild(img);
+          card.appendChild(actions);
+          galleryContainer.appendChild(card);
+        });
+      } catch (error) {
+        console.error(error);
+        galleryContainer.innerHTML = `<p>Error loading gallery: ${error.message}</p>`;
+      }
     }
 
-    function deleteDrawing(id) {
-      const updated = drawings.filter(item => item.id !== id);
-      localStorage.setItem('myDrawings', JSON.stringify(updated));
-      location.reload();
-    }
+    loadGallery();
   </script>
 </body>
 </html>

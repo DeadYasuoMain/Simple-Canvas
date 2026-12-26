@@ -6,17 +6,20 @@
         <title>Simple Canvas</title>
         <link rel="stylesheet" href="styles.css">
         <link rel="icon" href="image/colours.png">
+        
+        <script src="https://gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+        <script src="https://gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
         <script src="script.js" defer></script>
     </head> 
     <body>
         <div class="headerfooter">
             <label class="colorPicker">pick your color :
-                <input type="color" id="colorPicker" value="black">
+                <input type="color" id="colorPicker" value="#000000">
             </label>
             <label>
                 <input type="reset" id="rstbtn">
             </label>
-                <a href="gallery.html">Check Gallery</a>
+            <a href="gallery.html">Check Gallery</a>
         </div>
         <div class="canv">
             <canvas id="canv" width="400" height="500"></canvas>
@@ -24,10 +27,11 @@
         <button id="btnJpeg">Save as jpeg</button>
         <button id="btnPng">Save as png</button>
         <button id="saveGalleryBtn">Save to Gallery</button>
+
+        <footer>
+            <div class="headerfooter">
+                <p>Licence: <a href="LICENCE.txt">MIT Licence</a></p>
+            </div>
+        </footer>
     </body>
-    <footer>
-        <div class="headerfooter">
-            <p>Licence: <a href="LICENCE.txt">MIT Licence</a></p>
-        </div>
-    </footer>
 </html>
