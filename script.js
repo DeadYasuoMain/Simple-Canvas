@@ -32,7 +32,7 @@ canvas.addEventListener("pointermove",(e)=>{
 
 const rst = document.getElementById("rstbtn");
 rst.addEventListener("click",()=>{
-    ctx.clearRect(0,0,canvas.height,canvas.width)
+    ctx.clearRect(0,0,canvas.width,canvas.height)
 });
 
 const b=document.getElementById("btnJpeg");
