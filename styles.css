@@ -1,14 +1,14 @@
-#btnPng,#btnJpeg{
+#btnPng,#btnJpeg,#saveGalleryBtn{
     height: 30px;
-    width: 100px;
+    width: 120px;
     color: blueviolet;
     background-color: wheat;
     border: 1px solid rosybrown;
-    margin-left:60px ;
+    margin-left:10px ;
     margin-top: 20px;
     transition: 250ms;
 }
-#btnPng:hover,#btnJpeg:hover{
+#btnPng:hover,#btnJpeg:hover,#saveGalleryBtn:hover{
     color: rgb(226, 131, 43);
     background-color: rgb(41, 39, 36);
     border: 1px solid rgb(187, 8, 8);

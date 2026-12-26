@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Drawing Gallery</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #f4f4f4; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .card img { width: 100%; border-radius: 4px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Back to Drawing</a>
+  <h1>Saved Drawings</h1>
+  <div id="gallery" class="gallery-grid"></div>
+
+  <script>
+    const galleryContainer = document.getElementById('gallery');
+    const drawings = JSON.parse(localStorage.getItem('myDrawings')) || [];
+
+    if (drawings.length === 0) {
+      galleryContainer.innerHTML = '<p>No drawings saved yet.</p>';
+    } else {
+      drawings.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${item.image}" alt="Saved drawing">
+          <p>${item.date}</p>
+          <button onclick="deleteDrawing(${item.id})">Delete</button>
+        `;
+        galleryContainer.appendChild(card);
+      });
+    }
+
+    function deleteDrawing(id) {
+      const updated = drawings.filter(item => item.id !== id);
+      localStorage.setItem('myDrawings', JSON.stringify(updated));
+      location.reload();
+    }
+  </script>
+</body>
+</html>
