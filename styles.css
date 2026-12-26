@@ -26,3 +26,27 @@ body{
     touch-action: none;
     background-color: rgb(255, 255, 255);
 }
+.headerfooter{
+    background-color: rgb(25, 241, 213);
+    padding: 5px;
+    border: 1px solid rgb(10, 174, 196);
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+#rstbtn{
+    height: 27px;
+    padding-top: 7px;
+    border: 1px solid rgb(32, 174, 209);
+    background-color: rgb(44, 221, 168);
+    box-shadow:0 3px 4px rgb(37, 37, 37);
+    transition: 250ms;
+}
+#rstbtn:hover{
+    height: 25px;
+    padding-top: 7px;
+    border: 1px solid rgb(88, 209, 32);
+    background-color: rgb(175, 204, 12);
+    box-shadow:0 3px 4px rgb(255, 11, 11);
+    transition: 250ms;
+}
