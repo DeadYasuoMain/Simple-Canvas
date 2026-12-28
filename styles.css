@@ -37,7 +37,12 @@ body{
     display: inline-flex;
     gap: 5px;
     width: 100%;
-    align-items: center;
+    align-items: center;  
+    position: relative;  
+}
+.gallery_icon{
+    right: 40px;
+    width: 30px; 
 }
 #rstbtn{
     height: 27px;

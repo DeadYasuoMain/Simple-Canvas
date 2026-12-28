@@ -24,10 +24,17 @@ canvas.addEventListener("pointerleave", () => {
     isPrinting = false;
 });
 
+let brushSize = document.getElementById("brushSize");
+let Brush =Number(brushSize.value);
+
+brushSize.addEventListener("input", ()=>{
+    Brush = Number(brushSize.value);
+});
+
 canvas.addEventListener("pointermove",(e)=>{
     if(isPrinting==false) {return}
     else{
-    ctx.fillRect(e.offsetX,e.offsetY,6,6);
+    ctx.fillRect(e.offsetX,e.offsetY,Brush,Brush);
     }
 });
 
