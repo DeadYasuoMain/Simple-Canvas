@@ -28,11 +28,13 @@ body{
 }
 .headerfooter{
     background-color: rgb(25, 241, 213);
-    padding: 5px;
+    padding: 3px;
     border: 1px solid rgb(10, 174, 196);
     margin-top: 5px;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
     border-radius: 5px;
+    display: flex;
+    gap: 5px;
 }
 #rstbtn{
     height: 27px;
