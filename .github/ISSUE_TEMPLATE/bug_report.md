@@ -7,32 +7,42 @@ assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
-
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
-
-**Additional context**
-Add any other context about the problem here.
+---
+name: Bug report
+about: Report something that isn't working
+title: "[Bug] "
+labels: bug
+---
+ 
+## What happened
+ 
+Describe the problem in a sentence or two.
+ 
+## Steps to reproduce
+ 
+1. Open the app
+2. Click on ...
+3. See the problem
+ 
+## Expected behaviour
+ 
+What should have happened?
+ 
+## Screenshots
+ 
+Add a screenshot if it helps.
+ 
+## Device details
+ 
+- Device: (for example, laptop or Android phone)
+- Operating system:
+- Browser and version:
+- Input: (mouse, touch or pen)
+ 
+## Console errors
+ 
+Press F12, open the **Console** tab and paste any red errors here.
+ 
+## Anything else
+ 
+Add any other useful information.
