@@ -43,6 +43,12 @@ To use your own database, create a Firebase project with Firestore, set its secu
 | `image/` | Images, including the site icon |
 | `LICENCE.txt` | Licence |
 
+## Images
+
+|  - Desktop (1366 x 768) | - Mobile (2340 x 1080) |
+| --- | ------ |
+| <img src="image/Simple-canvas-desktop.png" alt="Simple Canvas screenshot" width="400"> | <img src="image/Simple-canves-mobile.jpeg" alt="Simple Canvas screenshot" width="200"> |
+
 ## Known limitations
 
 - Fast strokes can appear dotted
